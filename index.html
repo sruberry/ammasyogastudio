@@ -667,63 +667,37 @@
     </div>
   </header>
 
-  <section class="hero">
-    <svg class="spinning-grid" viewBox="0 0 400 400" fill="none" xmlns="http://w3.org">
-      <circle cx="200" cy="200" r="190" stroke="#b56579" stroke-width="0.7" stroke-dasharray="3 5"/>
-      <circle cx="200" cy="200" r="155" stroke="#b56579" stroke-width="0.6"/>
-      <circle cx="200" cy="200" r="115" stroke="#b56579" stroke-width="0.6" stroke-dasharray="2 4"/>
-      <circle cx="200" cy="200" r="75" stroke="#b56579" stroke-width="0.5"/>
-      <line x1="200" y1="5" x2="200" y2="395" stroke="#b56579" stroke-width="0.5"/>
-      <line x1="5" y1="200" x2="395" y2="200" stroke="#b56579" stroke-width="0.5"/>
-      <line x1="62" y1="62" x2="338" y2="338" stroke="#b56579" stroke-width="0.5"/>
-      <line x1="338" y1="62" x2="62" y2="338" stroke="#b56579" stroke-width="0.5"/>
-      <rect x="90" y="90" width="220" height="220" stroke="#b56579" stroke-width="0.55"/>
-      <rect x="90" y="90" width="220" height="220" transform="rotate(45 200 200)" stroke="#b56579" stroke-width="0.55"/>
-    </svg>
+   <section class="hero" style="position:relative; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:7rem 6% 4rem; max-width:1380px; margin:0 auto; overflow:hidden;">
+    <div style="position:absolute; inset:0; display:flex; justify-content:center; align-items:center; pointer-events:none; z-index:1; opacity:0.72;">
+      <div class="aura"></div>
 
-    <img id="lotusImg" src="lotus.jpg" alt="Translucent Rose X-Ray Lotus" class="lotus-img" />
+      <svg class="spinning-grid" viewBox="0 0 400 400" fill="none" xmlns="http://w3.org" style="left:16%; top:50%; width:min(680px,64vw); height:min(680px,64vw); opacity:0.42;">
+        <circle cx="200" cy="200" r="190" stroke="#b56579" stroke-width="0.7" stroke-dasharray="3 5"/>
+        <circle cx="200" cy="200" r="155" stroke="#b56579" stroke-width="0.6"/>
+        <circle cx="200" cy="200" r="115" stroke="#b56579" stroke-width="0.6" stroke-dasharray="2 4"/>
+        <circle cx="200" cy="200" r="75" stroke="#b56579" stroke-width="0.5"/>
+        <line x1="200" y1="5" x2="200" y2="395" stroke="#b56579" stroke-width="0.5"/>
+        <line x1="5" y1="200" x2="395" y2="200" stroke="#b56579" stroke-width="0.5"/>
+        <line x1="62" y1="62" x2="338" y2="338" stroke="#b56579" stroke-width="0.5"/>
+        <line x1="338" y1="62" x2="62" y2="338" stroke="#b56579" stroke-width="0.5"/>
+        <rect x="90" y="90" width="220" height="220" stroke="#b56579" stroke-width="0.55"/>
+        <rect x="90" y="90" width="220" height="220" transform="rotate(45 200 200)" stroke="#b56579" stroke-width="0.55"/>
+      </svg>
 
-    <div class="hero-grid">
-      <div class="hero-text">
-        <div class="eyebrow">Compassion &bull; Subtle Alchemy &bull; Stillness</div>
-        <h1>Where Light Dissolves Into Luminous Presence</h1>
-        <p>
-          Welcome to Laxmi Yoga Studio—an esoteric sanctuary guided by Lakshmi, uniting deep Yin surrender with fluid, breath-led Yoga Fusion.
-        </p>
-        <a href="#schedule" class="btn">Reserve a Mat</a>
-      </div>
+      <img id="lotusImg" src="lotus.jpg" alt="Translucent Rose X-Ray Lotus" class="lotus-img" style="left:19%; top:50%; width:min(560px,54vw); opacity:0.45;" />
 
-      <div class="hero-visual">
-        <div class="aura"></div>
-        <div class="sway-container">
-          <img id="guanyinImg" src="guanyin.jpg" alt="Luminous Pink Guanyin" class="guanyin-img" />
-        </div>
+      <div class="sway-container" style="z-index:2;">
+        <img id="guanyinImg" src="guanyin.jpg" alt="Luminous Pink Guanyin" class="guanyin-img" />
       </div>
     </div>
-  </section>
 
-      <div class="hero-visual">
-        <div class="aura"></div>
-
-        <svg class="spinning-grid" viewBox="0 0 400 400" fill="none" xmlns="http://w3.org">
-          <circle cx="200" cy="200" r="190" stroke="#b56579" stroke-width="0.7" stroke-dasharray="3 5"/>
-          <circle cx="200" cy="200" r="155" stroke="#b56579" stroke-width="0.6"/>
-          <circle cx="200" cy="200" r="115" stroke="#b56579" stroke-width="0.6" stroke-dasharray="2 4"/>
-          <circle cx="200" cy="200" r="75" stroke="#b56579" stroke-width="0.5"/>
-          <line x1="200" y1="5" x2="200" y2="395" stroke="#b56579" stroke-width="0.5"/>
-          <line x1="5" y1="200" x2="395" y2="200" stroke="#b56579" stroke-width="0.5"/>
-          <line x1="62" y1="62" x2="338" y2="338" stroke="#b56579" stroke-width="0.5"/>
-          <line x1="338" y1="62" x2="62" y2="338" stroke="#b56579" stroke-width="0.5"/>
-          <rect x="90" y="90" width="220" height="220" stroke="#b56579" stroke-width="0.55"/>
-          <rect x="90" y="90" width="220" height="220" transform="rotate(45 200 200)" stroke="#b56579" stroke-width="0.55"/>
-        </svg>
-
-        <img id="lotusImg" src="lotus.jpg" alt="Translucent Rose X-Ray Lotus" class="lotus-img" />
-
-        <div class="sway-container">
-          <img id="guanyinImg" src="guanyin.jpg" alt="Luminous Pink Guanyin" class="guanyin-img" />
-        </div>
-      </div>
+    <div class="hero-text" style="position:relative; z-index:10; max-width:660px; text-align:center; margin:0 auto;">
+      <div class="eyebrow">Compassion &bull; Subtle Alchemy &bull; Stillness</div>
+      <h1>Where Light Dissolves Into Luminous Presence</h1>
+      <p>
+        Welcome to Laxmi Yoga Studio—an esoteric sanctuary guided by Lakshmi, uniting deep Yin surrender with fluid, breath-led Yoga Fusion.
+      </p>
+      <a href="#schedule" class="btn">Reserve a Mat</a>
     </div>
   </section>
 
