@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com" rel="stylesheet">
   <script src="https://squarecdn.com"></script>
+  
   <style>
     :root {
       --bg: #fcebf0;
@@ -648,6 +649,148 @@
       .hero-visual { height: 60vh; }
       nav { display: none; }
     }
+    /* Booking & Payment Popup Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(56, 35, 41, 0.45);
+      backdrop-filter: blur(12px);
+      justify-content: center;
+      align-items: center;
+      z-index: 100;
+      padding: 1.2rem;
+      overflow-y: auto;
+    }
+
+    .modal-card {
+      background: #fff9fb;
+      border: 1px solid rgba(181, 101, 121, 0.35);
+      padding: 2.5rem 2.2rem;
+      max-width: 490px;
+      width: 100%;
+      position: relative;
+      box-shadow: 0 25px 70px rgba(56, 35, 41, 0.22);
+      margin: auto;
+      color: var(--text);
+    }
+
+    .close-modal {
+      position: absolute;
+      top: 1.2rem;
+      right: 1.4rem;
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+
+    .close-modal:hover { color: var(--text); }
+
+    .modal-header {
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .modal-header h3 {
+      font-size: 1.85rem;
+      font-weight: 400;
+      margin-top: 0.3rem;
+    }
+
+    .form-group {
+      margin-bottom: 0.9rem;
+      text-align: left;
+    }
+
+    .form-group label {
+      display: block;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 400;
+      font-size: 0.62rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.8rem;
+    }
+
+    .modal-card input,
+    .modal-card select {
+      width: 100%;
+      padding: 0.8rem 0.95rem;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 400;
+      font-size: 0.78rem;
+      outline: none;
+    }
+
+    .modal-card input:focus,
+    .modal-card select:focus {
+      border-color: var(--accent);
+    }
+
+    #card-container {
+      min-height: 92px;
+      margin-top: 0.4rem;
+    }
+
+    #payment-status {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.72rem;
+      color: #c93b5b;
+      margin-bottom: 0.9rem;
+      min-height: 1rem;
+      text-align: center;
+    }
+
+    .summary-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.85rem 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      margin: 1rem 0 1.2rem;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.76rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .summary-price {
+      font-size: 1.05rem;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .confirm-state {
+      display: none;
+      text-align: center;
+      padding: 1.5rem 0.5rem;
+    }
+
+    .confirm-state h4 {
+      font-size: 1.9rem;
+      font-weight: 400;
+      margin-bottom: 0.8rem;
+    }
+
+    .confirm-state p {
+      color: var(--muted);
+      font-size: 1.1rem;
+      margin-bottom: 1.6rem;
+    }
+      
   </style>
 </head>
 <body>
