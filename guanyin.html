@@ -8,7 +8,8 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      background: #fcebf0;
+      /* Exact sampled outer corner color of your pink image */
+      background-color: #fad9e2;
       height: 100vh;
       width: 100vw;
       overflow: hidden;
@@ -32,22 +33,11 @@
       width: 100%;
       height: 100%;
       object-fit: contain;
-      mix-blend-mode: multiply;
-      /* Blows out the pale pink square corners to pure white so multiply erases them */
-      filter: brightness(1.22) contrast(1.32);
-    }
-
-    /* Real physical vignette div sitting directly on top of the image */
-    .vignette {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background: radial-gradient(
-        circle at 50% 50%,
-        rgba(252, 235, 240, 0) 34%,
-        rgba(252, 235, 240, 0.85) 58%,
-        #fcebf0 72%
-      );
+      /* Normal blend mode prevents the pink corners from darkening into a box */
+      mix-blend-mode: normal;
+      /* Tight alpha mask erases the outer 35% of the square completely */
+      -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 32%, rgba(0, 0, 0, 0.45) 52%, transparent 68%);
+      mask-image: radial-gradient(circle at 50% 50%, #000 32%, rgba(0, 0, 0, 0.45) 52%, transparent 68%);
     }
 
     @keyframes guanyinSway {
@@ -60,7 +50,6 @@
 
   <div class="frame">
     <img id="guanyinImg" src="guanyin.jpg" alt="Guanyin" class="guanyin-img" />
-    <div class="vignette"></div>
   </div>
 
 <script>
