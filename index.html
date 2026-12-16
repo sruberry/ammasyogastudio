@@ -218,9 +218,10 @@
     }
 
     /* Luminous Pink Guanyin Visual Stage — Expanded Oval */
-        .hero-visual {
+           /* Luminous Pink Guanyin — Clean Full-Scale Render (No Perimeter Masks) */
+    .hero-visual {
       position: relative;
-      height: 88vh;
+      height: 92vh;
       display: flex;
       justify-content: center;
       align-items: center;
@@ -229,44 +230,44 @@
 
     .aura {
       position: absolute;
-      width: 72vh;
-      height: 72vh;
-      background: radial-gradient(circle, rgba(255, 255, 255, 0.92) 0%, rgba(252, 235, 240, 0) 70%);
+      width: 78vh;
+      height: 78vh;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(252, 235, 240, 0) 70%);
       pointer-events: none;
       animation: pulseAura 8s ease-in-out infinite;
     }
 
     .sway-container {
       position: relative;
-      width: min(76vh, 92vw);
-      height: min(86vh, 102vw);
+      height: 88vh;
+      width: auto;
       display: flex;
       justify-content: center;
       align-items: center;
-      /* Soft tall oval mask — zero box border, fits her crown & robes */
-      -webkit-mask-image: radial-gradient(ellipse 46% 49% at 50% 48%, #000 40%, rgba(0, 0, 0, 0.55) 45%, transparent 49.5%);
-      mask-image: radial-gradient(ellipse 46% 49% at 50% 48%, #000 40%, rgba(0, 0, 0, 0.55) 45%, transparent 49.5%);
-    }
-
-    .guanyin-img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
       transform-origin: 50% 90%;
       animation: guanyinSway 8s ease-in-out infinite;
     }
 
+    .guanyin-img {
+      height: 100%;
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
+      display: block;
+      /* Darken drops out the pale pink/white background naturally without cutting off her crown */
+      mix-blend-mode: darken;
+      filter: contrast(1.08) saturate(1.1);
+    }
+
     @keyframes guanyinSway {
-      0%, 100% { transform: rotate(-2.4deg) translateY(0px) scale(1.02); }
-      50% { transform: rotate(2.4deg) translateY(-10px) scale(1.04); }
+      0%, 100% { transform: rotate(-2.2deg) translateY(0px) scale(1); }
+      50% { transform: rotate(2.2deg) translateY(-10px) scale(1.02); }
     }
 
     @keyframes pulseAura {
-      0%, 100% { opacity: 0.7; transform: scale(0.96); }
+      0%, 100% { opacity: 0.72; transform: scale(0.96); }
       50% { opacity: 1; transform: scale(1.06); }
     }
-
       
     /* Still Lotus + Slowly Spinning Rose-Quartz Grid */
     .lotus-sanctuary {
