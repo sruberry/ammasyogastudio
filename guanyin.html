@@ -47,7 +47,26 @@
       transform-origin: 50% 92%;
       animation: guanyinSway 9s ease-in-out infinite;
     }
+    
+    .sway-stage {
+      position: relative;
+      /* keep your existing styles */
+    }
 
+    /* Soft Blush-Pink Vignette Overlay — completely hides any square image borders */
+    .sway-stage::after {
+      content: "";
+      position: absolute;
+      inset: -4%;
+      pointer-events: none;
+      background: radial-gradient(
+        ellipse 48% 56% at 50% 50%,
+        rgba(252, 235, 240, 0) 38%,
+        rgba(252, 235, 240, 0.75) 64%,
+        #fcebf0 82%
+      );
+    }
+    
     .guanyin-img {
       height: 100%;
       width: auto;
