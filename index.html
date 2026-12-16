@@ -270,23 +270,18 @@
       50% { opacity: 1; transform: scale(1.06); }
     }
       
-    /* Still Lotus + Slowly Spinning Rose-Quartz Grid */
-    .lotus-sanctuary {
-      padding: 5rem 1.5rem 4rem;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      position: relative;
-      z-index: 10;
-      overflow: hidden;
+       .sway-container {
+      /* keep all your existing .sway-container lines, just make sure z-index is 3 */
+      z-index: 3;
     }
 
     .spinning-grid {
       position: absolute;
-      width: min(460px, 92vw);
-      height: min(460px, 92vw);
+      width: min(76vh, 88vw);
+      height: min(76vh, 88vw);
       pointer-events: none;
-      opacity: 0.45;
+      opacity: 0.35;
+      z-index: 1;
       animation: spinGrid 75s linear infinite;
       -webkit-mask-image: radial-gradient(circle, #000 35%, transparent 72%);
       mask-image: radial-gradient(circle, #000 35%, transparent 72%);
@@ -298,16 +293,17 @@
     }
 
     .lotus-img {
-      position: relative;
-      z-index: 2;
-      width: min(330px, 70vw);
+      position: absolute;
+      width: min(64vh, 78vw);
       height: auto;
       object-fit: contain;
-      /* Inverts black X-ray background to light & tints lines rose-petal pink */
+      pointer-events: none;
+      opacity: 0.42;
+      z-index: 2;
       filter: invert(1) sepia(0.35) hue-rotate(298deg) saturate(1.8) brightness(0.96) contrast(1.12);
       mix-blend-mode: multiply;
-      -webkit-mask-image: radial-gradient(circle, #000 54%, transparent 92%);
-      mask-image: radial-gradient(circle, #000 54%, transparent 92%);
+      -webkit-mask-image: radial-gradient(circle, #000 45%, transparent 82%);
+      mask-image: radial-gradient(circle, #000 45%, transparent 82%);
       animation: lotusBreathe 8s ease-in-out infinite;
     }
 
