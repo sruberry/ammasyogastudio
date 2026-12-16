@@ -220,7 +220,7 @@
 
     /* Luminous Pink Guanyin Visual Stage — Expanded Oval */
            /* Luminous Pink Guanyin — Clean Full-Scale Render (No Perimeter Masks) */
-    .hero-visual {
+       .hero-visual {
       position: relative;
       height: 92vh;
       display: flex;
@@ -245,6 +245,7 @@
       display: flex;
       justify-content: center;
       align-items: center;
+      z-index: 3;
       transform-origin: 50% 90%;
       animation: guanyinSway 8s ease-in-out infinite;
     }
@@ -262,8 +263,9 @@
     }
 
     @keyframes guanyinSway {
-      0%, 100% { transform: rotate(-2.2deg) translateY(0px) scale(1); }
-      50% { transform: rotate(2.2deg) translateY(-10px) scale(1.02); }
+      0%, 100% { transform: translateY(0px) scale(1); }
+      45%      { transform: translateY(-14px) scale(1.022); }
+      55%      { transform: translateY(-14px) scale(1.022); }
     }
 
     @keyframes pulseAura {
@@ -271,20 +273,14 @@
       50% { opacity: 1; transform: scale(1.06); }
     }
 
-        @keyframes pulseAura {
-      0%, 100% { opacity: 0.72; transform: scale(0.96); }
-      50% { opacity: 1; transform: scale(1.06); }
-    }
-
-    /* ▼ PASTE THE LOTUS & GRID CSS RIGHT HERE (replacing the old .lotus-sanctuary / .spinning-grid / .lotus-img rules) ▼ */
     .spinning-grid {
       position: absolute;
-      left: 4%;
+      left: 16%;
       top: 50%;
-      width: min(740px, 68vw);
-      height: min(740px, 68vw);
+      width: min(680px, 64vw);
+      height: min(680px, 64vw);
       pointer-events: none;
-      opacity: 0.28;
+      opacity: 0.35;
       z-index: 1;
       animation: spinGrid 80s linear infinite;
       -webkit-mask-image: radial-gradient(circle, #000 35%, transparent 72%);
@@ -298,13 +294,13 @@
 
     .lotus-img {
       position: absolute;
-      left: 7%;
+      left: 19%;
       top: 50%;
-      width: min(620px, 58vw);
+      width: min(560px, 54vw);
       height: auto;
       object-fit: contain;
       pointer-events: none;
-      opacity: 0.26;
+      opacity: 0.38;
       z-index: 1;
       filter: invert(1) sepia(0.35) hue-rotate(298deg) saturate(1.8) brightness(0.96) contrast(1.12);
       mix-blend-mode: multiply;
@@ -316,50 +312,6 @@
     @keyframes lotusBreathe {
       0%, 100% { transform: translateY(-50%) scale(1); }
       50% { transform: translateY(calc(-50% - 6px)) scale(1.015); }
-    }
-    
-    .section {
-      
-       .sway-container {
-      /* keep all your existing .sway-container lines, just make sure z-index is 3 */
-      z-index: 3;
-    }
-
-    .spinning-grid {
-      position: absolute;
-      width: min(76vh, 88vw);
-      height: min(76vh, 88vw);
-      pointer-events: none;
-      opacity: 0.35;
-      z-index: 1;
-      animation: spinGrid 75s linear infinite;
-      -webkit-mask-image: radial-gradient(circle, #000 35%, transparent 72%);
-      mask-image: radial-gradient(circle, #000 35%, transparent 72%);
-    }
-
-    @keyframes spinGrid {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
-    }
-
-    .lotus-img {
-      position: absolute;
-      width: min(64vh, 78vw);
-      height: auto;
-      object-fit: contain;
-      pointer-events: none;
-      opacity: 0.42;
-      z-index: 2;
-      filter: invert(1) sepia(0.35) hue-rotate(298deg) saturate(1.8) brightness(0.96) contrast(1.12);
-      mix-blend-mode: multiply;
-      -webkit-mask-image: radial-gradient(circle, #000 45%, transparent 82%);
-      mask-image: radial-gradient(circle, #000 45%, transparent 82%);
-      animation: lotusBreathe 8s ease-in-out infinite;
-    }
-
-    @keyframes lotusBreathe {
-      0%, 100% { transform: translateY(0px) scale(1); }
-      50% { transform: translateY(-6px) scale(1.015); }
     }
 
     .section {
