@@ -1,145 +1,96 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<title>Esoteric Guanyin — Seamless Blend</title>
-<style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luminous Pink Guanyin — Laxmi Yoga Studio</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
-  body {
-    background-color: #000000; /* Pure black so 'lighten' blend mode erases the photo's dark box */
-    height: 100vh;
-    overflow: hidden;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    position: relative;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  }
+    body {
+      background-color: #fcebf0;
+      background-image: radial-gradient(circle at 50% 45%, #fff7f9 0%, #fcebf0 52%, #f5d2dc 100%);
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
 
-  .aura {
-    position: absolute;
-    width: 70vh;
-    height: 70vh;
-    background: radial-gradient(circle, rgba(226, 195, 198, 0.11) 0%, rgba(0, 0, 0, 0) 70%);
-    pointer-events: none;
-    animation: pulseAura 8s ease-in-out infinite;
-    z-index: 1;
-  }
+    #particles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 3;
+    }
 
-  .sway-container {
-    position: relative;
-    height: 92vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    transform-origin: 50% 92%;
-    animation: guanyinSway 9s ease-in-out infinite;
-    z-index: 2;
-  }
+    .aura {
+      position: absolute;
+      width: 72vh;
+      height: 72vh;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(252, 235, 240, 0) 70%);
+      pointer-events: none;
+      z-index: 1;
+      animation: pulseAura 8s ease-in-out infinite;
+    }
 
-  .guanyin-img {
-    height: 100%;
-    width: auto;
-    max-width: 92vw;
-    object-fit: contain;
-    /* 1. Turns dark charcoal pixels in the photo into pure #000000 */
-    filter: brightness(0.86) contrast(1.32);
-    /* 2. Melts pure #000000 pixels into the black background */
-    mix-blend-mode: lighten;
-    /* 3. Feathers all 4 borders deeply so zero rectangular edges can ever show */
-    -webkit-mask-image: radial-gradient(ellipse 62% 72% at 50% 50%, #000 45%, transparent 92%);
-    mask-image: radial-gradient(ellipse 62% 72% at 50% 50%, #000 45%, transparent 92%);
-  }
+    .sway-stage {
+      position: relative;
+      z-index: 2;
+      height: 86vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transform-origin: 50% 92%;
+      animation: guanyinSway 9s ease-in-out infinite;
+    }
 
-  #picker-box {
-    position: fixed;
-    z-index: 50;
-    text-align: center;
-    background: rgba(12, 12, 14, 0.92);
-    border: 1px solid rgba(223, 199, 205, 0.35);
-    padding: 2rem 2.5rem;
-    color: #eceae6;
-  }
+    .guanyin-img {
+      height: 100%;
+      width: auto;
+      max-width: 92vw;
+      object-fit: contain;
+      /* Melts the pale pink edges of the image directly into the blush background */
+      mix-blend-mode: multiply;
+      filter: contrast(1.06) saturate(1.04);
+      -webkit-mask-image: radial-gradient(ellipse 68% 76% at 50% 50%, #000 54%, transparent 94%);
+      mask-image: radial-gradient(ellipse 68% 76% at 50% 50%, #000 54%, transparent 94%);
+    }
 
-  #picker-box button {
-    margin-top: 1rem;
-    padding: 0.75rem 1.8rem;
-    background: transparent;
-    border: 1px solid #dfc7cd;
-    color: #dfc7cd;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    font-size: 0.75rem;
-    cursor: pointer;
-  }
+    @keyframes guanyinSway {
+      0%, 100% { transform: rotate(-2deg) translateY(0px) scale(1); }
+      50% { transform: rotate(2deg) translateY(-10px) scale(1.015); }
+    }
 
-  #picker-box button:hover {
-    background: rgba(223, 199, 205, 0.18);
-  }
-
-  canvas {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 5;
-  }
-
-  @keyframes guanyinSway {
-    0%, 100% { transform: rotate(-2.2deg) translateY(0px) scale(1); }
-    50% { transform: rotate(2.2deg) translateY(-10px) scale(1.015); }
-  }
-
-  @keyframes pulseAura {
-    0%, 100% { opacity: 0.65; transform: scale(0.96); }
-    50% { opacity: 1; transform: scale(1.06); }
-  }
-</style>
+    @keyframes pulseAura {
+      0%, 100% { opacity: 0.72; transform: scale(0.96); }
+      50% { opacity: 1; transform: scale(1.06); }
+    }
+  </style>
 </head>
 <body>
 
+  <canvas id="particles"></canvas>
   <div class="aura"></div>
 
-  <div id="picker-box">
-    <div style="letter-spacing: 0.15em; font-size: 0.85rem;">SELECT YOUR GUANYIN IMAGE</div>
-    <button onclick="document.getElementById('fileInput').click()">Choose Photo</button>
-    <input type="file" id="fileInput" accept="image/*" style="display:none" />
+  <div class="sway-stage">
+    <img id="guanyinImg" src="guanyin.jpg" alt="Luminous Pink Guanyin" class="guanyin-img" />
   </div>
-
-  <div class="sway-container">
-    <img id="guanyinImg" src="guanyin.png" alt="Esoteric Guanyin" class="guanyin-img" style="display:none;" />
-  </div>
-
-  <canvas id="smokeParticles"></canvas>
 
 <script>
+  // Auto-check common extensions/locations
   const img = document.getElementById('guanyinImg');
-  const picker = document.getElementById('picker-box');
-  const fileInput = document.getElementById('fileInput');
-
-  img.onload = () => {
-    img.style.display = 'block';
-    picker.style.display = 'none';
+  const candidates = ['guanyin.jpg', 'guanyin.png', 'guanyin.jpeg', '../guanyin.jpg', '../guanyin.png'];
+  let idx = 0;
+  img.onerror = () => {
+    idx++;
+    if (idx < candidates.length) img.src = candidates[idx];
   };
 
-  const saved = localStorage.getItem('savedGuanyin');
-  if (saved) {
-    img.src = saved;
-  }
-
-  fileInput.addEventListener('change', (e) => {
-    const file = e.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = (ev) => {
-      img.src = ev.target.result;
-      try { localStorage.setItem('savedGuanyin', ev.target.result); } catch (err) {}
-    };
-    reader.readAsDataURL(file);
-  });
-
-  // Floating smoke motes
-  const canvas = document.getElementById('smokeParticles');
+  // Soft Luminous Pearl Motes
+  const canvas = document.getElementById('particles');
   const ctx = canvas.getContext('2d');
   let w, h;
   function resize() {
@@ -152,10 +103,10 @@
   const motes = Array.from({ length: 38 }, () => ({
     x: Math.random() * w,
     y: Math.random() * h,
-    r: Math.random() * 1.8 + 0.4,
-    vx: (Math.random() - 0.5) * 0.25,
-    vy: -Math.random() * 0.35 - 0.1,
-    alpha: Math.random() * 0.45 + 0.1,
+    r: Math.random() * 2.2 + 0.6,
+    vx: (Math.random() - 0.5) * 0.2,
+    vy: -Math.random() * 0.3 - 0.08,
+    alpha: Math.random() * 0.6 + 0.2,
     phase: Math.random() * Math.PI * 2
   }));
 
@@ -163,12 +114,12 @@
     ctx.clearRect(0, 0, w, h);
     motes.forEach(m => {
       m.phase += 0.015;
-      m.x += m.vx + Math.sin(m.phase) * 0.22;
+      m.x += m.vx + Math.sin(m.phase) * 0.2;
       m.y += m.vy;
       if (m.y < -10) { m.y = h + 10; m.x = Math.random() * w; }
       ctx.beginPath();
       ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(235, 222, 224, ${m.alpha * (0.6 + 0.4 * Math.sin(m.phase))})`;
+      ctx.fillStyle = `rgba(255, 255, 255, ${m.alpha * (0.6 + 0.4 * Math.sin(m.phase))})`;
       ctx.fill();
     });
     requestAnimationFrame(animate);
