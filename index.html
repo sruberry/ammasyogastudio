@@ -269,6 +269,55 @@
       0%, 100% { opacity: 0.72; transform: scale(0.96); }
       50% { opacity: 1; transform: scale(1.06); }
     }
+
+        @keyframes pulseAura {
+      0%, 100% { opacity: 0.72; transform: scale(0.96); }
+      50% { opacity: 1; transform: scale(1.06); }
+    }
+
+    /* ▼ PASTE THE LOTUS & GRID CSS RIGHT HERE (replacing the old .lotus-sanctuary / .spinning-grid / .lotus-img rules) ▼ */
+    .spinning-grid {
+      position: absolute;
+      left: 4%;
+      top: 50%;
+      width: min(740px, 68vw);
+      height: min(740px, 68vw);
+      pointer-events: none;
+      opacity: 0.28;
+      z-index: 1;
+      animation: spinGrid 80s linear infinite;
+      -webkit-mask-image: radial-gradient(circle, #000 35%, transparent 72%);
+      mask-image: radial-gradient(circle, #000 35%, transparent 72%);
+    }
+
+    @keyframes spinGrid {
+      0% { transform: translateY(-50%) rotate(0deg); }
+      100% { transform: translateY(-50%) rotate(360deg); }
+    }
+
+    .lotus-img {
+      position: absolute;
+      left: 7%;
+      top: 50%;
+      width: min(620px, 58vw);
+      height: auto;
+      object-fit: contain;
+      pointer-events: none;
+      opacity: 0.26;
+      z-index: 1;
+      filter: invert(1) sepia(0.35) hue-rotate(298deg) saturate(1.8) brightness(0.96) contrast(1.12);
+      mix-blend-mode: multiply;
+      -webkit-mask-image: radial-gradient(circle, #000 48%, transparent 86%);
+      mask-image: radial-gradient(circle, #000 48%, transparent 86%);
+      animation: lotusBreathe 8s ease-in-out infinite;
+    }
+
+    @keyframes lotusBreathe {
+      0%, 100% { transform: translateY(-50%) scale(1); }
+      50% { transform: translateY(calc(-50% - 6px)) scale(1.015); }
+    }
+    
+    .section {
       
        .sway-container {
       /* keep all your existing .sway-container lines, just make sure z-index is 3 */
