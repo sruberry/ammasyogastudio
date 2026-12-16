@@ -254,9 +254,10 @@
       max-width: 100%;
       object-fit: contain;
       display: block;
-      /* Darken drops out the pale pink/white background naturally without cutting off her crown */
       mix-blend-mode: darken;
-      filter: contrast(1.08) saturate(1.1);
+      filter: brightness(1.06) contrast(1.12);
+      -webkit-mask-image: radial-gradient(ellipse 48% 49% at 50% 48%, #000 62%, transparent 95%);
+      mask-image: radial-gradient(ellipse 48% 49% at 50% 48%, #000 62%, transparent 95%);
     }
 
     @keyframes guanyinSway {
