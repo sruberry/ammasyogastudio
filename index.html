@@ -10,12 +10,13 @@
   <script src="https://squarecdn.com"></script>
   <style>
     :root {
-      --bg: #000000;
-      --surface: rgba(14, 14, 17, 0.72);
-      --text: #f2efea;
-      --muted: #98939c;
-      --accent: #e4d4d3;
-      --border: rgba(228, 212, 211, 0.16);
+      --bg: #fcebf0;
+      --bg-gradient: radial-gradient(circle at 72% 38%, #fff7f9 0%, #fcebf0 48%, #f6d5df 100%);
+      --surface: rgba(255, 250, 252, 0.72);
+      --text: #382329;
+      --muted: #7a5c65;
+      --accent: #b56579;
+      --border: rgba(181, 101, 121, 0.22);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -23,6 +24,8 @@
 
     body {
       background-color: var(--bg);
+      background-image: var(--bg-gradient);
+      background-attachment: fixed;
       color: var(--text);
       font-family: 'Cormorant Garamond', Georgia, serif;
       line-height: 1.7;
@@ -44,13 +47,13 @@
       justify-content: space-between;
       align-items: center;
       padding: 1.4rem 6%;
-      background: linear-gradient(to bottom, rgba(0, 0, 0, 0.94), transparent);
+      background: linear-gradient(to bottom, rgba(252, 235, 240, 0.94), rgba(252, 235, 240, 0));
       z-index: 50;
     }
 
     .logo {
       font-family: 'Montserrat', sans-serif;
-      font-weight: 300;
+      font-weight: 400;
       font-size: 0.92rem;
       letter-spacing: 0.36em;
       text-transform: uppercase;
@@ -67,9 +70,9 @@
     nav a {
       margin-left: 2rem;
       text-decoration: none;
-      color: rgba(242, 239, 234, 0.7);
+      color: var(--muted);
       font-family: 'Montserrat', sans-serif;
-      font-weight: 300;
+      font-weight: 400;
       font-size: 0.7rem;
       letter-spacing: 0.24em;
       text-transform: uppercase;
@@ -77,20 +80,20 @@
     }
 
     nav a:hover {
-      color: #fff;
-      text-shadow: 0 0 12px rgba(228, 212, 211, 0.6);
+      color: var(--text);
+      text-shadow: 0 0 12px rgba(255, 255, 255, 0.9);
     }
 
     .rain-toggle {
       display: flex;
       align-items: center;
       gap: 0.55rem;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(228, 212, 211, 0.3);
+      background: rgba(255, 255, 255, 0.45);
+      border: 1px solid rgba(181, 101, 121, 0.35);
       color: var(--accent);
       padding: 0.45rem 1rem;
       font-family: 'Montserrat', sans-serif;
-      font-weight: 300;
+      font-weight: 400;
       font-size: 0.65rem;
       letter-spacing: 0.22em;
       text-transform: uppercase;
@@ -99,10 +102,10 @@
     }
 
     .rain-toggle:hover, .rain-toggle.active {
-      background: rgba(228, 212, 211, 0.16);
-      border-color: #fff;
-      color: #fff;
-      box-shadow: 0 0 18px rgba(228, 212, 211, 0.25);
+      background: rgba(181, 101, 121, 0.14);
+      border-color: var(--accent);
+      color: var(--text);
+      box-shadow: 0 0 18px rgba(181, 101, 121, 0.2);
     }
 
     .rain-dot {
@@ -114,8 +117,8 @@
     }
 
     .rain-toggle.active .rain-dot {
-      background: #e4d4d3;
-      box-shadow: 0 0 8px #e4d4d3;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
       animation: pulseDot 2s infinite;
     }
 
@@ -150,7 +153,7 @@
 
     .eyebrow {
       font-family: 'Montserrat', sans-serif;
-      font-weight: 300;
+      font-weight: 400;
       font-size: 0.7rem;
       letter-spacing: 0.36em;
       text-transform: uppercase;
@@ -164,25 +167,26 @@
       line-height: 1.12;
       letter-spacing: 0.02em;
       margin-bottom: 1.5rem;
-      text-shadow: 0 0 35px rgba(255, 255, 255, 0.12);
+      color: var(--text);
+      text-shadow: 0 2px 24px rgba(255, 255, 255, 0.85);
     }
 
     .hero-text p {
       font-size: 1.25rem;
-      font-weight: 300;
-      color: rgba(242, 239, 234, 0.78);
+      font-weight: 400;
+      color: var(--muted);
       margin-bottom: 2.6rem;
     }
 
     .btn {
       display: inline-block;
       padding: 1rem 2.6rem;
-      border: 1px solid rgba(228, 212, 211, 0.45);
-      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(181, 101, 121, 0.5);
+      background: rgba(255, 255, 255, 0.55);
       color: var(--text);
       text-decoration: none;
       font-family: 'Montserrat', sans-serif;
-      font-weight: 300;
+      font-weight: 400;
       font-size: 0.72rem;
       letter-spacing: 0.28em;
       text-transform: uppercase;
@@ -191,9 +195,10 @@
     }
 
     .btn:hover:not(:disabled) {
-      background: rgba(228, 212, 211, 0.16);
-      border-color: #fff;
-      box-shadow: 0 0 30px rgba(228, 212, 211, 0.25);
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      box-shadow: 0 10px 28px rgba(181, 101, 121, 0.28);
     }
 
     .btn:disabled {
@@ -201,6 +206,7 @@
       cursor: not-allowed;
     }
 
+    /* Luminous Pink Guanyin Visual Stage */
     .hero-visual {
       position: relative;
       height: 82vh;
@@ -212,9 +218,9 @@
 
     .aura {
       position: absolute;
-      width: 65vh;
-      height: 65vh;
-      background: radial-gradient(circle, rgba(228, 212, 211, 0.11) 0%, rgba(0, 0, 0, 0) 70%);
+      width: 66vh;
+      height: 66vh;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.92) 0%, rgba(252, 235, 240, 0) 70%);
       pointer-events: none;
       animation: pulseAura 8s ease-in-out infinite;
     }
@@ -233,22 +239,24 @@
       width: auto;
       max-width: 100%;
       object-fit: contain;
-      filter: brightness(0.86) contrast(1.32);
-      mix-blend-mode: lighten;
-      -webkit-mask-image: radial-gradient(ellipse 62% 72% at 50% 50%, #000 45%, transparent 92%);
-      mask-image: radial-gradient(ellipse 62% 72% at 50% 50%, #000 45%, transparent 92%);
+      /* Blends the pale pink studio backdrop of the image seamlessly into the page */
+      mix-blend-mode: multiply;
+      filter: contrast(1.06) saturate(1.04);
+      -webkit-mask-image: radial-gradient(ellipse 68% 76% at 50% 50%, #000 54%, transparent 94%);
+      mask-image: radial-gradient(ellipse 68% 76% at 50% 50%, #000 54%, transparent 94%);
     }
 
     @keyframes guanyinSway {
-      0%, 100% { transform: rotate(-2.2deg) translateY(0px) scale(1); }
-      50% { transform: rotate(2.2deg) translateY(-10px) scale(1.015); }
+      0%, 100% { transform: rotate(-2deg) translateY(0px) scale(1); }
+      50% { transform: rotate(2deg) translateY(-10px) scale(1.015); }
     }
 
     @keyframes pulseAura {
-      0%, 100% { opacity: 0.65; transform: scale(0.96); }
+      0%, 100% { opacity: 0.7; transform: scale(0.96); }
       50% { opacity: 1; transform: scale(1.06); }
     }
 
+    /* Still Lotus + Slowly Spinning Rose-Quartz Grid */
     .lotus-sanctuary {
       padding: 5rem 1.5rem 4rem;
       display: flex;
@@ -264,7 +272,7 @@
       width: min(460px, 92vw);
       height: min(460px, 92vw);
       pointer-events: none;
-      opacity: 0.35;
+      opacity: 0.45;
       animation: spinGrid 75s linear infinite;
       -webkit-mask-image: radial-gradient(circle, #000 35%, transparent 72%);
       mask-image: radial-gradient(circle, #000 35%, transparent 72%);
@@ -278,14 +286,14 @@
     .lotus-img {
       position: relative;
       z-index: 2;
-      width: min(340px, 72vw);
+      width: min(330px, 70vw);
       height: auto;
       object-fit: contain;
-      mix-blend-mode: screen;
-      filter: url(#guanyinPaleTint) brightness(1.04) contrast(1.18)
-              drop-shadow(0 0 26px rgba(235, 222, 221, 0.22));
-      -webkit-mask-image: radial-gradient(circle, #000 56%, transparent 96%);
-      mask-image: radial-gradient(circle, #000 56%, transparent 96%);
+      /* Inverts black X-ray background to light & tints lines rose-petal pink */
+      filter: invert(1) sepia(0.35) hue-rotate(298deg) saturate(1.8) brightness(0.96) contrast(1.12);
+      mix-blend-mode: multiply;
+      -webkit-mask-image: radial-gradient(circle, #000 54%, transparent 92%);
+      mask-image: radial-gradient(circle, #000 54%, transparent 92%);
       animation: lotusBreathe 8s ease-in-out infinite;
     }
 
@@ -320,18 +328,20 @@
       border: 1px solid var(--border);
       padding: 3.2rem 2.6rem;
       background: var(--surface);
-      backdrop-filter: blur(12px);
-      transition: border-color 0.35s, transform 0.35s;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 12px 36px rgba(181, 101, 121, 0.08);
+      transition: border-color 0.35s, transform 0.35s, box-shadow 0.35s;
     }
 
     .card:hover {
-      border-color: rgba(228, 212, 211, 0.48);
+      border-color: rgba(181, 101, 121, 0.5);
       transform: translateY(-4px);
+      box-shadow: 0 18px 44px rgba(181, 101, 121, 0.14);
     }
 
     .card .meta {
       font-family: 'Montserrat', sans-serif;
-      font-weight: 300;
+      font-weight: 400;
       font-size: 0.68rem;
       letter-spacing: 0.24em;
       text-transform: uppercase;
@@ -341,19 +351,22 @@
 
     .card h3 {
       font-size: 1.85rem;
-      font-weight: 300;
+      font-weight: 400;
       margin-bottom: 1rem;
     }
 
     .card p {
       color: var(--muted);
       font-size: 1.12rem;
-      font-weight: 300;
+      font-weight: 400;
       line-height: 1.75;
     }
 
     .schedule-list {
       border-top: 1px solid var(--border);
+      background: rgba(255, 252, 253, 0.55);
+      backdrop-filter: blur(10px);
+      padding: 0 1.4rem;
     }
 
     .schedule-row {
@@ -367,13 +380,15 @@
       transition: background 0.25s;
     }
 
+    .schedule-row:last-child { border-bottom: none; }
+
     .schedule-row:hover {
-      background: rgba(228, 212, 211, 0.03);
+      background: rgba(255, 255, 255, 0.55);
     }
 
     .schedule-time {
       font-family: 'Montserrat', sans-serif;
-      font-weight: 300;
+      font-weight: 400;
       font-size: 0.78rem;
       letter-spacing: 0.2em;
       color: var(--accent);
@@ -382,7 +397,7 @@
 
     .schedule-name {
       font-size: 1.38rem;
-      font-weight: 300;
+      font-weight: 400;
       flex-grow: 1;
     }
 
@@ -395,17 +410,22 @@
 
     .book-link {
       font-family: 'Montserrat', sans-serif;
+      font-weight: 400;
       font-size: 0.68rem;
       letter-spacing: 0.22em;
       text-transform: uppercase;
       color: var(--text);
       text-decoration: none;
-      border-bottom: 1px solid rgba(228, 212, 211, 0.4);
+      border-bottom: 1px solid rgba(181, 101, 121, 0.45);
       padding-bottom: 3px;
       cursor: pointer;
+      transition: color 0.25s, border-color 0.25s;
     }
 
-    .book-link:hover { color: var(--accent); }
+    .book-link:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
 
     footer {
       text-align: center;
@@ -413,7 +433,7 @@
       border-top: 1px solid var(--border);
       color: var(--muted);
       font-family: 'Montserrat', sans-serif;
-      font-weight: 200;
+      font-weight: 300;
       font-size: 0.74rem;
       letter-spacing: 0.24em;
       text-transform: uppercase;
@@ -421,11 +441,12 @@
       z-index: 10;
     }
 
+    /* Soft Blush Booking & Payment Modal */
     .modal {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.88);
+      background: rgba(56, 35, 41, 0.45);
       backdrop-filter: blur(12px);
       justify-content: center;
       align-items: center;
@@ -435,14 +456,15 @@
     }
 
     .modal-card {
-      background: #09090b;
-      border: 1px solid rgba(228, 212, 211, 0.32);
+      background: #fff9fb;
+      border: 1px solid rgba(181, 101, 121, 0.35);
       padding: 2.5rem 2.2rem;
       max-width: 490px;
       width: 100%;
       position: relative;
-      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.9);
+      box-shadow: 0 25px 70px rgba(56, 35, 41, 0.22);
       margin: auto;
+      color: var(--text);
     }
 
     .close-modal {
@@ -452,11 +474,11 @@
       background: none;
       border: none;
       color: var(--muted);
-      font-size: 1.3rem;
+      font-size: 1.4rem;
       cursor: pointer;
     }
 
-    .close-modal:hover { color: #fff; }
+    .close-modal:hover { color: var(--text); }
 
     .modal-header {
       text-align: center;
@@ -465,7 +487,7 @@
 
     .modal-header h3 {
       font-size: 1.85rem;
-      font-weight: 300;
+      font-weight: 400;
       margin-top: 0.3rem;
     }
 
@@ -477,6 +499,7 @@
     .form-group label {
       display: block;
       font-family: 'Montserrat', sans-serif;
+      font-weight: 400;
       font-size: 0.62rem;
       letter-spacing: 0.22em;
       text-transform: uppercase;
@@ -494,11 +517,11 @@
     .modal-card select {
       width: 100%;
       padding: 0.8rem 0.95rem;
-      background: rgba(255, 255, 255, 0.04);
+      background: #ffffff;
       border: 1px solid var(--border);
-      color: #fff;
+      color: var(--text);
       font-family: 'Montserrat', sans-serif;
-      font-weight: 300;
+      font-weight: 400;
       font-size: 0.78rem;
       outline: none;
     }
@@ -506,11 +529,6 @@
     .modal-card input:focus,
     .modal-card select:focus {
       border-color: var(--accent);
-    }
-
-    .modal-card select option {
-      background: #0d0d10;
-      color: #fff;
     }
 
     #card-container {
@@ -521,7 +539,7 @@
     #payment-status {
       font-family: 'Montserrat', sans-serif;
       font-size: 0.72rem;
-      color: #ff8f8f;
+      color: #c93b5b;
       margin-bottom: 0.9rem;
       min-height: 1rem;
       text-align: center;
@@ -544,7 +562,7 @@
     .summary-price {
       font-size: 1.05rem;
       color: var(--accent);
-      font-weight: 400;
+      font-weight: 500;
     }
 
     .confirm-state {
@@ -555,7 +573,7 @@
 
     .confirm-state h4 {
       font-size: 1.9rem;
-      font-weight: 300;
+      font-weight: 400;
       margin-bottom: 0.8rem;
     }
 
@@ -594,10 +612,10 @@
   <section class="hero">
     <div class="hero-grid">
       <div class="hero-text">
-        <div class="eyebrow">Compassion &bull; Form &bull; Stillness</div>
-        <h1>Where Shadow Dissolves Into Luminous Presence</h1>
+        <div class="eyebrow">Compassion &bull; Subtle Alchemy &bull; Stillness</div>
+        <h1>Where Light Dissolves Into Luminous Presence</h1>
         <p>
-          Welcome to Laxmi Yoga Studio—an esoteric sanctuary guided by Lakshmi, uniting deep Yin surrender with fluid, breath-led Yoga Fusion.
+          Welcome to Laxmi Yoga Studio—an esoteric sanctuary guided by Laxmi, uniting deep Yin surrender with fluid, breath-led Yoga Fusion.
         </p>
         <a href="#schedule" class="btn">Reserve a Mat</a>
       </div>
@@ -605,41 +623,31 @@
       <div class="hero-visual">
         <div class="aura"></div>
         <div class="sway-container">
-          <img id="guanyinImg" src="guanyin.jpg" alt="Esoteric Guanyin" class="guanyin-img" />
+          <img id="guanyinImg" src="guanyin.jpg" alt="Luminous Pink Guanyin" class="guanyin-img" />
         </div>
       </div>
     </div>
   </section>
 
   <section class="lotus-sanctuary">
-    <svg width="0" height="0" style="position:absolute;">
-      <filter id="guanyinPaleTint" color-interpolation-filters="sRGB">
-        <feColorMatrix type="matrix" values="
-          0.93 0    0    0 0
-          0    0.88 0    0 0
-          0    0    0.87 0 0
-          0    0    0    1 0" />
-      </filter>
-    </svg>
-
     <svg class="spinning-grid" viewBox="0 0 400 400" fill="none" xmlns="http://w3.org">
-      <circle cx="200" cy="200" r="190" stroke="#e4d4d3" stroke-width="0.6" stroke-dasharray="3 5"/>
-      <circle cx="200" cy="200" r="155" stroke="#e4d4d3" stroke-width="0.5"/>
-      <circle cx="200" cy="200" r="115" stroke="#e4d4d3" stroke-width="0.5" stroke-dasharray="2 4"/>
-      <circle cx="200" cy="200" r="75" stroke="#e4d4d3" stroke-width="0.4"/>
-      <line x1="200" y1="5" x2="200" y2="395" stroke="#e4d4d3" stroke-width="0.4"/>
-      <line x1="5" y1="200" x2="395" y2="200" stroke="#e4d4d3" stroke-width="0.4"/>
-      <line x1="62" y1="62" x2="338" y2="338" stroke="#e4d4d3" stroke-width="0.4"/>
-      <line x1="338" y1="62" x2="62" y2="338" stroke="#e4d4d3" stroke-width="0.4"/>
-      <rect x="90" y="90" width="220" height="220" stroke="#e4d4d3" stroke-width="0.45"/>
-      <rect x="90" y="90" width="220" height="220" transform="rotate(45 200 200)" stroke="#e4d4d3" stroke-width="0.45"/>
+      <circle cx="200" cy="200" r="190" stroke="#b56579" stroke-width="0.7" stroke-dasharray="3 5"/>
+      <circle cx="200" cy="200" r="155" stroke="#b56579" stroke-width="0.6"/>
+      <circle cx="200" cy="200" r="115" stroke="#b56579" stroke-width="0.6" stroke-dasharray="2 4"/>
+      <circle cx="200" cy="200" r="75" stroke="#b56579" stroke-width="0.5"/>
+      <line x1="200" y1="5" x2="200" y2="395" stroke="#b56579" stroke-width="0.5"/>
+      <line x1="5" y1="200" x2="395" y2="200" stroke="#b56579" stroke-width="0.5"/>
+      <line x1="62" y1="62" x2="338" y2="338" stroke="#b56579" stroke-width="0.5"/>
+      <line x1="338" y1="62" x2="62" y2="338" stroke="#b56579" stroke-width="0.5"/>
+      <rect x="90" y="90" width="220" height="220" stroke="#b56579" stroke-width="0.55"/>
+      <rect x="90" y="90" width="220" height="220" transform="rotate(45 200 200)" stroke="#b56579" stroke-width="0.55"/>
     </svg>
 
-    <img id="lotusImg" src="lotus.jpg" alt="Translucent Pale X-Ray Lotus" class="lotus-img" />
+    <img id="lotusImg" src="lotus.jpg" alt="Translucent Rose X-Ray Lotus" class="lotus-img" />
   </section>
 
   <section id="practices" class="section">
-    <h2 class="section-title">Practices with Lakshmi</h2>
+    <h2 class="section-title">Practices with Laxmi</h2>
     <div class="grid-two">
       <div class="card">
         <div class="meta">60 – 75 Min &bull; Passive Holds &amp; Deep Fascia Release</div>
@@ -664,26 +672,26 @@
       <div class="schedule-row">
         <span class="schedule-time">09:30 AM</span>
         <span class="schedule-name">Yoga Fusion</span>
-        <span class="schedule-guide">with Lakshmi</span>
+        <span class="schedule-guide">with Laxmi</span>
         <span class="book-link" onclick="openBooking('Yoga Fusion — 09:30 AM')">Reserve &amp; Pay</span>
       </div>
       <div class="schedule-row">
         <span class="schedule-time">05:45 PM</span>
         <span class="schedule-name">Yoga Fusion</span>
-        <span class="schedule-guide">with Lakshmi</span>
+        <span class="schedule-guide">with Laxmi</span>
         <span class="book-link" onclick="openBooking('Yoga Fusion — 05:45 PM')">Reserve &amp; Pay</span>
       </div>
       <div class="schedule-row">
         <span class="schedule-time">07:30 PM</span>
         <span class="schedule-name">Yin Yoga</span>
-        <span class="schedule-guide">with Lakshmi</span>
+        <span class="schedule-guide">with Laxmi</span>
         <span class="book-link" onclick="openBooking('Yin Yoga — 07:30 PM')">Reserve &amp; Pay</span>
       </div>
     </div>
   </section>
 
   <footer id="visit">
-    <p>Laxmi Yoga Studio &bull; Guided by Lakshmi</p>
+    <p>Laxmi Yoga Studio &bull; Guided by Laxmi</p>
   </footer>
 
   <!-- On-Site Reservation Form + Native Square Card Input Modal -->
@@ -746,7 +754,7 @@
       <div class="confirm-state" id="confirmScreen">
         <div class="eyebrow" style="margin-bottom:0.6rem;">Payment Confirmed</div>
         <h4>Namaste, <span id="confirmName">Seeker</span></h4>
-        <p id="confirmMsg">Your spot with Lakshmi is confirmed.</p>
+        <p id="confirmMsg">Your spot with Laxmi is confirmed.</p>
         <button class="btn" onclick="closeBooking()">Return to Sanctuary</button>
       </div>
     </div>
@@ -765,17 +773,17 @@
     if (cardInstance) return;
     if (!window.Square || SQUARE_APP_ID.includes("PASTE_YOUR_APP_ID")) {
       document.getElementById('card-container').innerHTML =
-        '<div style="padding:0.85rem;border:1px dashed rgba(228,212,211,0.3);color:#98939c;font-family:Montserrat,sans-serif;font-size:0.7rem;">Paste your Square Application ID into <code>SQUARE_APP_ID</code> in index.html to activate live card inputs here.</div>';
+        '<div style="padding:0.85rem;border:1px dashed rgba(181,101,121,0.4);color:#7a5c65;font-family:Montserrat,sans-serif;font-size:0.7rem;">Paste your Square Application ID into <code>SQUARE_APP_ID</code> in index.html to activate live card inputs here.</div>';
       return;
     }
 
     const payments = window.Square.payments(SQUARE_APP_ID, SQUARE_LOCATION_ID);
     cardInstance = await payments.card({
       style: {
-        '.input-container': { borderColor: 'rgba(228, 212, 211, 0.2)', borderRadius: '0px' },
-        '.input-container.is-focus': { borderColor: '#e4d4d3' },
-        input: { backgroundColor: '#111115', color: '#f2efea', fontFamily: 'Montserrat, sans-serif' },
-        'input::placeholder': { color: '#7a757e' }
+        '.input-container': { borderColor: 'rgba(181, 101, 121, 0.28)', borderRadius: '0px' },
+        '.input-container.is-focus': { borderColor: '#b56579' },
+        input: { backgroundColor: '#ffffff', color: '#382329', fontFamily: 'Montserrat, sans-serif' },
+        'input::placeholder': { color: '#9c828a' }
       }
     });
     await cardInstance.attach('#card-container');
@@ -938,6 +946,7 @@
     }
   }
 
+  // Luminous Pearl & Rose-Petal Floating Motes
   const canvas = document.getElementById('smokeParticles');
   const ctx = canvas.getContext('2d');
   let w, h;
@@ -951,10 +960,10 @@
   const motes = Array.from({ length: 42 }, () => ({
     x: Math.random() * w,
     y: Math.random() * h,
-    r: Math.random() * 1.7 + 0.4,
+    r: Math.random() * 2.2 + 0.6,
     vx: (Math.random() - 0.5) * 0.22,
     vy: -Math.random() * 0.32 - 0.08,
-    alpha: Math.random() * 0.42 + 0.1,
+    alpha: Math.random() * 0.55 + 0.2,
     phase: Math.random() * Math.PI * 2
   }));
 
@@ -963,7 +972,7 @@
     y: Math.random() * h,
     len: Math.random() * 14 + 8,
     speed: Math.random() * 4.5 + 3.5,
-    alpha: Math.random() * 0.16 + 0.05
+    alpha: Math.random() * 0.2 + 0.08
   }));
 
   function animate() {
@@ -975,12 +984,12 @@
       if (m.y < -10) { m.y = h + 10; m.x = Math.random() * w; }
       ctx.beginPath();
       ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(228, 212, 211, ${m.alpha * (0.6 + 0.4 * Math.sin(m.phase))})`;
+      ctx.fillStyle = `rgba(255, 255, 255, ${m.alpha * (0.6 + 0.4 * Math.sin(m.phase))})`;
       ctx.fill();
     });
 
     if (isRaining) {
-      ctx.strokeStyle = 'rgba(228, 212, 211, 0.14)';
+      ctx.strokeStyle = 'rgba(181, 101, 121, 0.22)';
       ctx.lineWidth = 0.8;
       raindrops.forEach(d => {
         d.y += d.speed;
