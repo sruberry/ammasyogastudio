@@ -207,6 +207,7 @@
     }
 
     /* Luminous Pink Guanyin Visual Stage */
+        /* Luminous Pink Guanyin Visual Stage — Circular Soft Vignette */
     .hero-visual {
       position: relative;
       height: 82vh;
@@ -226,7 +227,11 @@
     }
 
     .sway-container {
-      height: 100%;
+      position: relative;
+      width: min(68vh, 86vw);
+      height: min(68vh, 86vw);
+      border-radius: 50%;
+      overflow: hidden;
       display: flex;
       justify-content: center;
       align-items: center;
@@ -234,28 +239,28 @@
       animation: guanyinSway 9s ease-in-out infinite;
     }
 
+    /* Soft blush inset shadow melts the circular crop invisibly into the page */
+    .sway-container::after {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      border-radius: 50%;
+      pointer-events: none;
+      box-shadow: inset 0 0 60px 44px #fcebf0;
+      background: radial-gradient(
+        circle,
+        rgba(252, 235, 240, 0) 44%,
+        rgba(252, 235, 240, 0.85) 66%,
+        #fcebf0 75%
+      );
+    }
+
     .guanyin-img {
+      width: 100%;
       height: 100%;
-      width: auto;
-      max-width: 100%;
-      object-fit: contain;
-      /* Blends the pale pink studio backdrop of the image seamlessly into the page */
-      mix-blend-mode: multiply;
-      filter: contrast(1.06) saturate(1.04);
-      -webkit-mask-image: radial-gradient(ellipse 68% 76% at 50% 50%, #000 54%, transparent 94%);
-      mask-image: radial-gradient(ellipse 68% 76% at 50% 50%, #000 54%, transparent 94%);
+      object-fit: cover;
+      display: block;
     }
-
-    @keyframes guanyinSway {
-      0%, 100% { transform: rotate(-2deg) translateY(0px) scale(1); }
-      50% { transform: rotate(2deg) translateY(-10px) scale(1.015); }
-    }
-
-    @keyframes pulseAura {
-      0%, 100% { opacity: 0.7; transform: scale(0.96); }
-      50% { opacity: 1; transform: scale(1.06); }
-    }
-
     /* Still Lotus + Slowly Spinning Rose-Quartz Grid */
     .lotus-sanctuary {
       padding: 5rem 1.5rem 4rem;
