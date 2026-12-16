@@ -218,10 +218,9 @@
     }
 
     /* Luminous Pink Guanyin Visual Stage — Expanded Oval */
-    .hero-visual {
+        .hero-visual {
       position: relative;
-      height: 92vh;
-      width: 100%;
+      height: 88vh;
       display: flex;
       justify-content: center;
       align-items: center;
@@ -230,8 +229,8 @@
 
     .aura {
       position: absolute;
-      width: 78vh;
-      height: 78vh;
+      width: 72vh;
+      height: 72vh;
       background: radial-gradient(circle, rgba(255, 255, 255, 0.92) 0%, rgba(252, 235, 240, 0) 70%);
       pointer-events: none;
       animation: pulseAura 8s ease-in-out infinite;
@@ -239,13 +238,14 @@
 
     .sway-container {
       position: relative;
-      width: 100%;
-      height: 100%;
+      width: min(76vh, 92vw);
+      height: min(86vh, 102vw);
       display: flex;
       justify-content: center;
       align-items: center;
-      -webkit-mask-image: radial-gradient(ellipse 46% 49% at 50% 48%, #000 42%, rgba(0, 0, 0, 0.68) 46.5%, transparent 49.8%);
-      mask-image: radial-gradient(ellipse 46% 49% at 50% 48%, #000 42%, rgba(0, 0, 0, 0.68) 46.5%, transparent 49.8%);
+      /* Soft tall oval mask — zero box border, fits her crown & robes */
+      -webkit-mask-image: radial-gradient(ellipse 46% 49% at 50% 48%, #000 40%, rgba(0, 0, 0, 0.55) 45%, transparent 49.5%);
+      mask-image: radial-gradient(ellipse 46% 49% at 50% 48%, #000 40%, rgba(0, 0, 0, 0.55) 45%, transparent 49.5%);
     }
 
     .guanyin-img {
@@ -258,8 +258,8 @@
     }
 
     @keyframes guanyinSway {
-      0%, 100% { transform: rotate(-2.6deg) translateY(0px) scale(1.03); }
-      50% { transform: rotate(2.6deg) translateY(-10px) scale(1.05); }
+      0%, 100% { transform: rotate(-2.4deg) translateY(0px) scale(1.02); }
+      50% { transform: rotate(2.4deg) translateY(-10px) scale(1.04); }
     }
 
     @keyframes pulseAura {
