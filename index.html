@@ -229,15 +229,16 @@
 
     .sway-container {
       position: relative;
-      width: min(72vh, 88vw);
-      height: min(72vh, 88vw);
+      width: min(74vh, 90vw);
+      height: min(74vh, 90vw);
       display: flex;
       justify-content: center;
       align-items: center;
-      /* True alpha fade to 0% opacity at 48% radius — never touches the outer edge */
-      -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 28%, rgba(0, 0, 0, 0.45) 40%, transparent 49%);
-      mask-image: radial-gradient(circle at 50% 50%, #000 28%, rgba(0, 0, 0, 0.45) 40%, transparent 49%);
+      /* Widened clear center (36%) with a gentle fade to 49.5% so her robes stay visible without hard edges */
+      -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 36%, rgba(0, 0, 0, 0.55) 44%, transparent 49.5%);
+      mask-image: radial-gradient(circle at 50% 50%, #000 36%, rgba(0, 0, 0, 0.55) 44%, transparent 49.5%);
     }
+
 
     .guanyin-img {
       width: 100%;
