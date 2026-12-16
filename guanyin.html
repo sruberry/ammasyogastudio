@@ -8,8 +8,9 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      background-color: #fcebf0;
-      background-image: radial-gradient(circle at 50% 45%, #fff7f9 0%, #fcebf0 52%, #f5d2dc 100%);
+      /* Matched directly to the outer pastel-rose tone of your artwork */
+      background-color: #f9dce4;
+      background-image: radial-gradient(circle at 50% 48%, #fff6f8 0%, #fbe3ea 45%, #f6cdd9 100%);
       height: 100vh;
       width: 100vw;
       overflow: hidden;
@@ -30,7 +31,7 @@
       position: absolute;
       width: 72vh;
       height: 72vh;
-      background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(252, 235, 240, 0) 70%);
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(251, 227, 234, 0) 70%);
       pointer-events: none;
       z-index: 1;
       animation: pulseAura 8s ease-in-out infinite;
@@ -52,11 +53,12 @@
       width: auto;
       max-width: 92vw;
       object-fit: contain;
-      /* Melts the pale pink edges of the image directly into the blush background */
+      /* Pushes the pale pink edges to pure white so multiply turns them 100% transparent */
       mix-blend-mode: multiply;
-      filter: contrast(1.06) saturate(1.04);
-      -webkit-mask-image: radial-gradient(ellipse 68% 76% at 50% 50%, #000 54%, transparent 94%);
-      mask-image: radial-gradient(ellipse 68% 76% at 50% 50%, #000 54%, transparent 94%);
+      filter: brightness(1.08) contrast(1.14);
+      /* Tighter oval feathering ensures zero hard edge reaches the border */
+      -webkit-mask-image: radial-gradient(ellipse 52% 62% at 50% 50%, #000 42%, rgba(0,0,0,0.4) 68%, transparent 86%);
+      mask-image: radial-gradient(ellipse 52% 62% at 50% 50%, #000 42%, rgba(0,0,0,0.4) 68%, transparent 86%);
     }
 
     @keyframes guanyinSway {
@@ -80,7 +82,6 @@
   </div>
 
 <script>
-  // Auto-check common extensions/locations
   const img = document.getElementById('guanyinImg');
   const candidates = ['guanyin.jpg', 'guanyin.png', 'guanyin.jpeg', '../guanyin.jpg', '../guanyin.png'];
   let idx = 0;
@@ -89,7 +90,6 @@
     if (idx < candidates.length) img.src = candidates[idx];
   };
 
-  // Soft Luminous Pearl Motes
   const canvas = document.getElementById('particles');
   const ctx = canvas.getContext('2d');
   let w, h;
