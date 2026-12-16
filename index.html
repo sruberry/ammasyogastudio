@@ -209,9 +209,19 @@
     /* Luminous Pink Guanyin Visual Stage */
         /* Luminous Pink Guanyin Visual Stage — Circular Soft Vignette */
         /* Luminous Pink Guanyin Visual Stage — Seamless Alpha Dissolve + Sway */
+        .hero-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      align-items: center;
+      gap: 1.5rem;
+      width: 100%;
+    }
+
+    /* Luminous Pink Guanyin Visual Stage — Expanded Oval */
     .hero-visual {
       position: relative;
-      height: 82vh;
+      height: 92vh;
+      width: 100%;
       display: flex;
       justify-content: center;
       align-items: center;
@@ -220,31 +230,29 @@
 
     .aura {
       position: absolute;
-      width: 66vh;
-      height: 66vh;
+      width: 78vh;
+      height: 78vh;
       background: radial-gradient(circle, rgba(255, 255, 255, 0.92) 0%, rgba(252, 235, 240, 0) 70%);
       pointer-events: none;
       animation: pulseAura 8s ease-in-out infinite;
     }
-    
+
     .sway-container {
       position: relative;
-      width: min(80vh, 96vw);
-      height: min(90vh, 108vw);
+      width: 100%;
+      height: 100%;
       display: flex;
       justify-content: center;
       align-items: center;
-      /* Larger oval mask shifted slightly up (48%) so her crown & robes fit with breathing room */
-      -webkit-mask-image: radial-gradient(ellipse 48% 50% at 50% 48%, #000 42%, rgba(0, 0, 0, 0.68) 46.5%, transparent 49.9%);
-      mask-image: radial-gradient(ellipse 48% 50% at 50% 48%, #000 42%, rgba(0, 0, 0, 0.68) 46.5%, transparent 49.9%);
+      -webkit-mask-image: radial-gradient(ellipse 46% 49% at 50% 48%, #000 42%, rgba(0, 0, 0, 0.68) 46.5%, transparent 49.8%);
+      mask-image: radial-gradient(ellipse 46% 49% at 50% 48%, #000 42%, rgba(0, 0, 0, 0.68) 46.5%, transparent 49.8%);
     }
 
     .guanyin-img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
       display: block;
-      /* Animation placed directly on the image so she visibly sways inside the soft mist */
       transform-origin: 50% 90%;
       animation: guanyinSway 8s ease-in-out infinite;
     }
@@ -259,29 +267,7 @@
       50% { opacity: 1; transform: scale(1.06); }
     }
 
-    /* Soft blush inset shadow melts the circular crop invisibly into the page */
-    .sway-container::after {
-      content: "";
-      position: absolute;
-      inset: -2px;
-      border-radius: 50%;
-      pointer-events: none;
-      box-shadow: inset 0 0 60px 44px #fcebf0;
-      background: radial-gradient(
-        circle,
-        rgba(252, 235, 240, 0) 44%,
-        rgba(252, 235, 240, 0.85) 66%,
-        #fcebf0 75%
-      );
-    }
-
-    .guanyin-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    
+      
     /* Still Lotus + Slowly Spinning Rose-Quartz Grid */
     .lotus-sanctuary {
       padding: 5rem 1.5rem 4rem;
