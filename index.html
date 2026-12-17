@@ -1223,6 +1223,15 @@
     requestAnimationFrame(animate);
   }
   animate();
+
+    function toggleMobileNav() {
+    const sidebar = document.getElementById('mobileSidebar');
+    const backdrop = document.getElementById('mobileBackdrop');
+    const isOpen = sidebar.style.right === '0px';
+    sidebar.style.right = isOpen ? '-300px' : '0px';
+    backdrop.style.display = isOpen ? 'none' : 'block';
+  }
+
 </script>
 </body>
 </html>
