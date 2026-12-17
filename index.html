@@ -804,19 +804,35 @@
 <body>
 
   <canvas id="smokeParticles"></canvas>
-  <header>
+   <header>
     <a href="#" class="logo">Laxmi Yoga Studio</a>
     <div class="nav-right">
       <nav>
         <a href="#practices">Practices</a>
         <a href="#schedule">Schedule</a>
+        <a href="#about">About Me</a>
       </nav>
       <button class="rain-toggle" id="rainBtn" onclick="toggleRain()" title="Toggle Ambient Sanctuary Rain">
         <span class="rain-dot"></span>
         <span id="rainLabel">Rain: Off</span>
       </button>
+      <button class="mobile-menu-btn" onclick="toggleMobileNav()" aria-label="Open Menu">&#9776;</button>
     </div>
   </header>
+
+  <!-- Slide-Out Mobile Sidebar -->
+  <div class="mobile-sidebar-backdrop" id="mobileBackdrop" onclick="toggleMobileNav()"></div>
+  <aside class="mobile-sidebar" id="mobileSidebar">
+    <button class="close-sidebar" onclick="toggleMobileNav()" aria-label="Close Menu">&times;</button>
+    <div class="eyebrow" style="margin-bottom:2rem;">Sanctuary Menu</div>
+    <a href="#about" onclick="toggleMobileNav()">About Me</a>
+    <a href="#practices" onclick="toggleMobileNav()">Practices</a>
+    <a href="#schedule" onclick="toggleMobileNav()">Schedule</a>
+    <button class="rain-toggle" style="margin-top:1.5rem; width:fit-content;" onclick="toggleRain()">
+      <span class="rain-dot"></span>
+      <span id="rainLabelMobile">Rain: Off</span>
+    </button>
+  </aside>
 
      <section class="hero" style="position:relative; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:7rem 6% 4rem; max-width:1380px; margin:0 auto; overflow:hidden;">
     <div style="position:absolute; inset:0; display:flex; justify-content:center; align-items:center; pointer-events:none; z-index:1; opacity:0.68;">
