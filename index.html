@@ -764,14 +764,15 @@
       .sway-container {
         width: 92vw !important;
         height: 92vw !important;
-        /* Widens the clear inner zone to 38% so her bun is fully visible while fading cleanly at 49% */
-        -webkit-mask-image: radial-gradient(ellipse 44% 48% at 50% 44%, #000 38%, rgba(0, 0, 0, 0.55) 45%, transparent 49.5%) !important;
-        mask-image: radial-gradient(ellipse 44% 48% at 50% 44%, #000 38%, rgba(0, 0, 0, 0.55) 45%, transparent 49.5%) !important;
+        margin-top: 3.5rem !important;
+        /* Centered at 48% with wide 42% clear zone so her bun isn't faded out */
+        -webkit-mask-image: radial-gradient(ellipse 45% 49.5% at 50% 48%, #000 42%, rgba(0, 0, 0, 0.6) 47%, transparent 49.9%) !important;
+        mask-image: radial-gradient(ellipse 45% 49.5% at 50% 48%, #000 42%, rgba(0, 0, 0, 0.6) 47%, transparent 49.9%) !important;
       }
 
       .guanyin-img {
         object-fit: contain !important;
-        transform: translateY(8px) scale(0.96) !important;
+        transform: translateY(6px) scale(1) !important;
       }
 
       .spinning-grid { left: 5% !important; width: 90vw !important; height: 90vw !important; }
