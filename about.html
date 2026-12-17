@@ -115,15 +115,26 @@
     }
 
     .dancer-video {
-      position: relative;
+      position: absolute;
+      inset: 0;
       z-index: 2;
       width: 100%;
       height: 100%;
       object-fit: contain;
-      /* Drops out the warm ivory paper background across all 3 clips so only the watercolor dancer shows */
+      /* Turns the warm ivory paper pure transparent on blush pink */
       mix-blend-mode: multiply;
-      filter: brightness(1.09) contrast(1.08);
+      filter: brightness(1.16) contrast(1.12) saturate(1.08);
+      /* Feathers the outer edges so zero rectangular boundary can ever show */
+      -webkit-mask-image: radial-gradient(ellipse 46% 48% at 50% 50%, #000 58%, transparent 94%);
+      mask-image: radial-gradient(ellipse 46% 48% at 50% 50%, #000 58%, transparent 94%);
+      /* Smooth 1.4-second cross-fade between dancers */
+      opacity: 0;
+      transition: opacity 1.4s ease-in-out;
       pointer-events: none;
+    }
+
+    .dancer-video.active {
+      opacity: 1;
     }
 
     .eyebrow {
@@ -222,6 +233,12 @@
   <main class="about-hero">
     <div class="about-visual-stage" id="aboutVisualStage">
       <div class="about-aura"></div>
+      <video class="dancer-video active" src="dancer1.mp4" autoplay muted playsinline></video>
+      <video class="dancer-video" src="dancer2.mp4" muted playsinline preload="auto"></video>
+      <video class="dancer-video" src="dancer3.mp4" muted playsinline preload="auto"></video>
+    </div>
+
+      <div class="about-aura"></div>
       <video id="dancerVideo" class="dancer-video" autoplay muted playsinline>
         <source src="dancer1.mp4" type="video/mp4" />
       </video>
@@ -258,6 +275,31 @@
   let currentClip = 0;
   const vid = document.getElementById('dancerVideo');
 
+  const videos = Array.from(document.querySelectorAll('.dancer-video'));
+  let activeIdx = 0;
+
+  function crossfadeToNext() {
+    const currentVid = videos[activeIdx];
+    const nextIdx = (activeIdx + 1) % videos.length;
+    const nextVid = videos[nextIdx];
+
+    nextVid.currentTime = 0;
+    nextVid.play().catch(() => {});
+    nextVid.classList.add('active');
+    currentVid.classList.remove('active');
+
+    activeIdx = nextIdx;
+  }
+
+  videos.forEach((vid, index) => {
+    vid.addEventListener('timeupdate', () => {
+      // Starts cross-fading 1.2 seconds before the current clip finishes
+      if (index === activeIdx && vid.duration && (vid.duration - vid.currentTime <= 1.2)) {
+        crossfadeToNext();
+      }
+    });
+  });
+  
   vid.addEventListener('ended', () => {
     currentClip = (currentClip + 1) % clips.length;
     vid.src = clips[currentClip];
