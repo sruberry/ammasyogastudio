@@ -749,13 +749,12 @@
          /* =========================================================
        PHONE-ONLY FORMAT (Leaves desktop/web version 100% untouched)
        ========================================================= */
-    
-    @media (max-width: 900px) {
+      @media (max-width: 900px) {
       nav { display: none; }
 
       .hero {
-        min-height: auto !important;
-        padding: 8.5rem 6% 2.5rem !important;
+        min-height: 84vh !important;
+        padding: 10.5rem 6% 2.5rem !important;
       }
 
       .section {
@@ -765,9 +764,8 @@
       .sway-container {
         width: 86vw !important;
         height: 86vw !important;
-        /* Oval mask keeps her head clear while fading cleanly before the top edge */
-        -webkit-mask-image: radial-gradient(ellipse 44% 45% at 50% 43%, #000 32%, rgba(0, 0, 0, 0.55) 40%, transparent 45%) !important;
-        mask-image: radial-gradient(ellipse 44% 45% at 50% 43%, #000 32%, rgba(0, 0, 0, 0.55) 40%, transparent 45%) !important;
+        -webkit-mask-image: radial-gradient(circle at 50% 42%, #000 26%, rgba(0, 0, 0, 0.5) 39%, transparent 48%) !important;
+        mask-image: radial-gradient(circle at 50% 42%, #000 26%, rgba(0, 0, 0, 0.5) 39%, transparent 48%) !important;
       }
 
       .spinning-grid { left: 5% !important; width: 90vw !important; height: 90vw !important; }
