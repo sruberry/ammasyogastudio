@@ -765,8 +765,9 @@
       .sway-container {
         width: 86vw !important;
         height: 86vw !important;
-        -webkit-mask-image: radial-gradient(circle at 50% 42%, #000 26%, rgba(0, 0, 0, 0.5) 39%, transparent 48%) !important;
-        mask-image: radial-gradient(circle at 50% 42%, #000 26%, rgba(0, 0, 0, 0.5) 39%, transparent 48%) !important;
+        /* Lifts the clear center higher (36%) and widens it (32%) so her face & crown stay crisp */
+        -webkit-mask-image: radial-gradient(circle at 50% 36%, #000 32%, rgba(0, 0, 0, 0.55) 42%, transparent 48%) !important;
+        mask-image: radial-gradient(circle at 50% 36%, #000 32%, rgba(0, 0, 0, 0.55) 42%, transparent 48%) !important;
       }
 
       .spinning-grid { left: 5% !important; width: 90vw !important; height: 90vw !important; }
