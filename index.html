@@ -752,10 +752,19 @@
       @media (max-width: 900px) {
       nav { display: none; }
 
+      /* Removes the extra tall 100vh gap between the welcome hero and Practices on phone */
+      .hero {
+        min-height: auto !important;
+        padding: 7.5rem 6% 2rem !important;
+      }
+
+      .section {
+        padding-top: 2rem !important;
+      }
+
       .sway-container {
         width: 86vw !important;
         height: 86vw !important;
-        /* Shifted up to 42% so her head and crown stay completely visible at 86vw */
         -webkit-mask-image: radial-gradient(circle at 50% 42%, #000 26%, rgba(0, 0, 0, 0.5) 39%, transparent 48%) !important;
         mask-image: radial-gradient(circle at 50% 42%, #000 26%, rgba(0, 0, 0, 0.5) 39%, transparent 48%) !important;
       }
@@ -764,7 +773,6 @@
       .lotus-img { left: 12% !important; width: 76vw !important; }
       .hero-text h1 { font-size: 2.3rem; }
     }
-
 
   </style>
 </head>
