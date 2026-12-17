@@ -745,6 +745,32 @@
       font-size: 1.1rem;
       margin-bottom: 1.6rem;
     }
+
+        /* =========================================================
+       PHONE-ONLY FORMAT (Leaves desktop/web version untouched)
+       ========================================================= */
+    @media (max-width: 900px) {
+      nav { display: none; }
+
+      /* Makes Guanyin slightly smaller & 1:1 square on phone */
+      .sway-container {
+        width: 74vw;
+        height: 74vw;
+      }
+
+      /* Removes the crisp top square edge on phone screens */
+      .guanyin-img {
+        -webkit-mask-image: radial-gradient(circle at 45% 48%, #000 32%, rgba(0, 0, 0, 0.5) 42%, transparent 48%);
+        mask-image: radial-gradient(circle at 45% 48%, #000 32%, rgba(0, 0, 0, 0.5) 42%, transparent 48%);
+      }
+
+      /* Centers the lotus & grid nicely behind her on phone */
+      .spinning-grid { left: 5%; width: 90vw; height: 90vw; }
+      .lotus-img { left: 12%; width: 76vw; }
+
+      /* Scales the hero headline so it fits comfortably on mobile */
+      .hero-text h1 { font-size: 2.3rem; }
+    }
       
   </style>
 </head>
