@@ -752,11 +752,6 @@
       @media (max-width: 900px) {
       nav { display: none; }
 
-      .guanyin-img {
-        object-fit: contain !important;
-        transform: translateY(14px) scale(0.88) !important;
-      }
-
       .hero {
         min-height: 84vh !important;
         padding: 10.5rem 6% 2.5rem !important;
@@ -767,10 +762,16 @@
       }
 
       .sway-container {
-        width: 95vw !important;
-        height: 95vw !important;
-        -webkit-mask-image: radial-gradient(circle at 50% 38%, #000 30%, rgba(0, 0, 0, 0.5) 41%, transparent 48%) !important;
-        mask-image: radial-gradient(circle at 50% 38%, #000 30%, rgba(0, 0, 0, 0.5) 41%, transparent 48%) !important;
+        width: 92vw !important;
+        height: 92vw !important;
+        /* Widens the clear inner zone to 38% so her bun is fully visible while fading cleanly at 49% */
+        -webkit-mask-image: radial-gradient(ellipse 44% 48% at 50% 44%, #000 38%, rgba(0, 0, 0, 0.55) 45%, transparent 49.5%) !important;
+        mask-image: radial-gradient(ellipse 44% 48% at 50% 44%, #000 38%, rgba(0, 0, 0, 0.55) 45%, transparent 49.5%) !important;
+      }
+
+      .guanyin-img {
+        object-fit: contain !important;
+        transform: translateY(8px) scale(0.96) !important;
       }
 
       .spinning-grid { left: 5% !important; width: 90vw !important; height: 90vw !important; }
