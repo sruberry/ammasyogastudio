@@ -749,13 +749,13 @@
          /* =========================================================
        PHONE-ONLY FORMAT (Leaves desktop/web version 100% untouched)
        ========================================================= */
-      @media (max-width: 900px) {
+    
+    @media (max-width: 900px) {
       nav { display: none; }
 
-      /* Removes the extra tall 100vh gap between the welcome hero and Practices on phone */
       .hero {
         min-height: auto !important;
-        padding: 7.5rem 6% 2rem !important;
+        padding: 8.5rem 6% 2.5rem !important;
       }
 
       .section {
@@ -765,9 +765,9 @@
       .sway-container {
         width: 86vw !important;
         height: 86vw !important;
-        /* Lifts the clear center higher (36%) and widens it (32%) so her face & crown stay crisp */
-        -webkit-mask-image: radial-gradient(circle at 50% 36%, #000 32%, rgba(0, 0, 0, 0.55) 42%, transparent 48%) !important;
-        mask-image: radial-gradient(circle at 50% 36%, #000 32%, rgba(0, 0, 0, 0.55) 42%, transparent 48%) !important;
+        /* Oval mask keeps her head clear while fading cleanly before the top edge */
+        -webkit-mask-image: radial-gradient(ellipse 44% 45% at 50% 43%, #000 32%, rgba(0, 0, 0, 0.55) 40%, transparent 45%) !important;
+        mask-image: radial-gradient(ellipse 44% 45% at 50% 43%, #000 32%, rgba(0, 0, 0, 0.55) 40%, transparent 45%) !important;
       }
 
       .spinning-grid { left: 5% !important; width: 90vw !important; height: 90vw !important; }
