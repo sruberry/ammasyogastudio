@@ -762,15 +762,25 @@
       }
 
       .sway-container {
-        width: 86vw !important;
-        height: 86vw !important;
-        -webkit-mask-image: radial-gradient(circle at 50% 42%, #000 26%, rgba(0, 0, 0, 0.5) 39%, transparent 48%) !important;
-        mask-image: radial-gradient(circle at 50% 42%, #000 26%, rgba(0, 0, 0, 0.5) 39%, transparent 48%) !important;
+        width: 95vw !important;
+        height: 95vw !important;
+        -webkit-mask-image: radial-gradient(circle at 50% 38%, #000 30%, rgba(0, 0, 0, 0.5) 41%, transparent 48%) !important;
+        mask-image: radial-gradient(circle at 50% 38%, #000 30%, rgba(0, 0, 0, 0.5) 41%, transparent 48%) !important;
       }
 
       .spinning-grid { left: 5% !important; width: 90vw !important; height: 90vw !important; }
       .lotus-img { left: 12% !important; width: 76vw !important; }
       .hero-text h1 { font-size: 2.3rem; }
+
+      /* Stacks Date & Pass Option (and Email & Phone) cleanly on phone screens */
+      .form-row {
+        grid-template-columns: 1fr !important;
+      }
+
+      .modal-card {
+        padding: 2rem 1.4rem !important;
+      }
+
     }
 
   </style>
