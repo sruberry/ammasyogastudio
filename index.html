@@ -749,20 +749,22 @@
          /* =========================================================
        PHONE-ONLY FORMAT (Leaves desktop/web version 100% untouched)
        ========================================================= */
-       @media (max-width: 900px) {
+      @media (max-width: 900px) {
       nav { display: none; }
 
       .sway-container {
-        width: 85vw !important;
-        height: 85vw !important;
-        -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 22%, rgba(0, 0, 0, 0.45) 36%, transparent 46%) !important;
-        mask-image: radial-gradient(circle at 50% 50%, #000 22%, rgba(0, 0, 0, 0.45) 36%, transparent 46%) !important;
+        width: 86vw !important;
+        height: 86vw !important;
+        /* Shifted up to 42% so her head and crown stay completely visible at 86vw */
+        -webkit-mask-image: radial-gradient(circle at 50% 42%, #000 26%, rgba(0, 0, 0, 0.5) 39%, transparent 48%) !important;
+        mask-image: radial-gradient(circle at 50% 42%, #000 26%, rgba(0, 0, 0, 0.5) 39%, transparent 48%) !important;
       }
 
       .spinning-grid { left: 5% !important; width: 90vw !important; height: 90vw !important; }
       .lotus-img { left: 12% !important; width: 76vw !important; }
       .hero-text h1 { font-size: 2.3rem; }
     }
+
 
   </style>
 </head>
