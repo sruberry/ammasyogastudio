@@ -746,32 +746,25 @@
       margin-bottom: 1.6rem;
     }
 
-        /* =========================================================
-       PHONE-ONLY FORMAT (Leaves desktop/web version untouched)
+         /* =========================================================
+       PHONE-ONLY FORMAT (Leaves desktop/web version 100% untouched)
        ========================================================= */
     @media (max-width: 900px) {
       nav { display: none; }
 
-      /* Makes Guanyin slightly smaller & 1:1 square on phone */
       .sway-container {
-        width: 74vw;
-        height: 74vw;
+        width: 72vw !important;
+        height: 72vw !important;
+        /* Overrides inline style on phone with a deep, soft rounded dissolve */
+        -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 22%, rgba(0, 0, 0, 0.45) 36%, transparent 46%) !important;
+        mask-image: radial-gradient(circle at 50% 50%, #000 22%, rgba(0, 0, 0, 0.45) 36%, transparent 46%) !important;
       }
 
-      /* Removes the crisp top square edge on phone screens */
-      .guanyin-img {
-        -webkit-mask-image: radial-gradient(circle at 45% 48%, #000 32%, rgba(0, 0, 0, 0.5) 42%, transparent 48%);
-        mask-image: radial-gradient(circle at 45% 48%, #000 32%, rgba(0, 0, 0, 0.5) 42%, transparent 48%);
-      }
-
-      /* Centers the lotus & grid nicely behind her on phone */
-      .spinning-grid { left: 5%; width: 90vw; height: 90vw; }
-      .lotus-img { left: 12%; width: 76vw; }
-
-      /* Scales the hero headline so it fits comfortably on mobile */
+      .spinning-grid { left: 5% !important; width: 90vw !important; height: 90vw !important; }
+      .lotus-img { left: 12% !important; width: 76vw !important; }
       .hero-text h1 { font-size: 2.3rem; }
     }
-      
+
   </style>
 </head>
 <body>
